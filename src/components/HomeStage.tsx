@@ -155,20 +155,21 @@ export function HomeStage() {
                   <span className="font-semibold text-zinc-50">
                     Bhaavya Sura
                   </span>
-                  . I&rsquo;m a{" "}
-                  <HighlightPill tone="pink">full stack developer</HighlightPill>{" "}
-                  studying Computer Science at SRM University-AP. I&rsquo;ve built a
-                  chat app where the server never sees your messages, a{" "}
-                  <HighlightPill tone="fuchsia">WebRTC</HighlightPill> video calling
-                  platform, and a model that predicts traffic jams from CCTV footage.
+                  , a CS student at SRM University-AP. I spent this summer at
+                  HCLTech as a{" "}
+                  <HighlightPill tone="violet">machine learning</HighlightPill>{" "}
+                  intern, teaching a model to read CCTV footage and predict where
+                  traffic will jam next.
                 </p>
 
                 <p className="animate-bio-secondary">
-                  These days I&rsquo;m working on{" "}
-                  <HighlightPill tone="violet">machine learning</HighlightPill>{" "}
-                  for recommendations and learning{" "}
-                  <HighlightPill tone="rose">DevOps</HighlightPill>: Docker, CI/CD,
-                  and keeping things running in production.
+                  The rest of the time I build{" "}
+                  <HighlightPill tone="pink">full stack</HighlightPill> apps, and I
+                  like the hard parts: video calls over{" "}
+                  <HighlightPill tone="fuchsia">WebRTC</HighlightPill>, a judge that
+                  runs strangers&rsquo; code in Docker sandboxes, and the{" "}
+                  <HighlightPill tone="rose">DevOps</HighlightPill> that keeps it all
+                  running.
                 </p>
               </div>
             ) : (
