@@ -55,6 +55,13 @@ export default function ResumePage() {
                   {PROFILE_LINKS.githubLabel}
                 </a>
               </li>
+              {PROFILE_LINKS.linkedinUrl ? (
+                <li>
+                  <a href={PROFILE_LINKS.linkedinUrl} className="underline decoration-pink-300 underline-offset-2">
+                    linkedin.com/in/bhaavya-sura
+                  </a>
+                </li>
+              ) : null}
               <li>
                 <a href={SITE.url} className="underline decoration-pink-300 underline-offset-2">
                   {SITE.url.replace(/^https?:\/\//, "")}

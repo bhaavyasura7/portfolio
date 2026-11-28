@@ -19,7 +19,7 @@ export const PROFILE_LINKS = {
   githubLabel: "github.com/bhaavyasura7",
   githubUrl: "https://github.com/bhaavyasura7",
   /** Fill in to show the LinkedIn icon in the footer. */
-  linkedinUrl: "",
+  linkedinUrl: "https://www.linkedin.com/in/bhaavya-sura-39b9a2218/",
   portfolioLabel: "",
   /** Fill in to show the Resume link in the header and footer. */
   resumeUrl: "",
