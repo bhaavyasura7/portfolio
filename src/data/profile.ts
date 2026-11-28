@@ -9,7 +9,7 @@ export interface JourneyMilestone {
   tone: HighlightTone;
   summary: string;
   tags: readonly string[];
-  emblem: "university" | "wipro" | "github";
+  emblem: "university" | "hcl" | "github";
   accentColor: string;
 }
 
@@ -40,16 +40,16 @@ export const JOURNEY_MILESTONES: readonly JourneyMilestone[] = [
     accentColor: "#f9a8d4",
   },
   {
-    id: "wipro",
+    id: "hcltech",
     period: "Internship",
-    shortLabel: "Wipro",
-    title: "Wipro",
+    shortLabel: "HCLTech",
+    title: "HCLTech",
     role: "Machine Learning Intern",
     tone: "violet",
     summary:
-      "Worked as a Machine Learning Intern at Wipro.",
+      "Worked as a Machine Learning Intern at HCLTech.",
     tags: ["Machine Learning", "Python"],
-    emblem: "wipro",
+    emblem: "hcl",
     accentColor: "#c4b5fd",
   },
 ] as const;
