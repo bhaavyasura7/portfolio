@@ -471,8 +471,8 @@ function SwatchCard({ project }: SwatchCardProps) {
 type Screenshot = NonNullable<WorkProject["image"]>;
 
 /**
- * Coloured panel holding the project's screenshot. Web apps sit in a browser
- * window that bleeds off the bottom edge; PocketPad sits in a landscape phone.
+ * Coloured panel holding the project's screenshot. Web app screenshots
+ * bleed off the bottom edge; PocketPad sits in a landscape phone.
  */
 function ScreenshotPanel({ project, image }: { project: WorkProject; image: Screenshot }) {
   const isPhone = project.frame === "phone";
@@ -515,18 +515,6 @@ function ScreenshotPanel({ project, image }: { project: WorkProject; image: Scre
       ) : (
         <div className="absolute inset-x-6 top-16 lg:inset-x-10 lg:top-[88px]">
           <div className="overflow-hidden rounded-t-[14px] bg-[#0c0a0d] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.1)] lg:rounded-t-[16px]">
-            {/* Window bar */}
-            <div className="flex items-center gap-3 border-b border-white/[0.07] bg-[#18131a] px-4 py-2.5 lg:py-3">
-              <span className="flex gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              </span>
-              <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.06] px-4 py-1 font-mono text-[11px] text-zinc-400 lg:text-[12px]">
-                {project.domain ?? project.id}
-              </span>
-              <span className="w-[42px]" aria-hidden="true" />
-            </div>
             <Image
               src={image.src}
               alt={image.alt}

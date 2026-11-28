@@ -76,8 +76,6 @@ export interface WorkProject {
   url?: string;
   /** How the screenshot is presented: a browser window or a landscape phone. */
   frame?: "browser" | "phone";
-  /** Label shown in the browser frame's address bar. */
-  domain?: string;
   /** Headline numbers shown on the media panel when there is no screenshot. */
   stats?: readonly { value: string; label: string }[];
 }
@@ -98,7 +96,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     inkColor: "#500724",
     url: "https://github.com/bhaavyasura7/CodeWarzz",
     frame: "browser",
-    domain: "codewarz",
     image: { src: "/work/codewarz.webp", alt: "CodeWarz landing page: Master the Art of Algorithmic Thinking", width: 1920, height: 1200 },
   },
   {
@@ -116,7 +113,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     inkColor: "#4a044e",
     url: "https://github.com/bhaavyasura7/traffic-congestion-prediction",
     frame: "browser",
-    domain: "urban-grid-watch",
     image: { src: "/work/urban-grid-watch.webp", alt: "Urban Grid Watch dashboard with hourly congestion forecasts and model scores", width: 1920, height: 1200 },
   },
   {
@@ -134,7 +130,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     inkColor: "#4c0519",
     url: "https://github.com/bhaavyasura7/Openconnect",
     frame: "browser",
-    domain: "openconnect",
     image: { src: "/work/openconnect.webp", alt: "OpenConnect landing page: Connect freely. Chat securely.", width: 1920, height: 1147 },
   },
   {
@@ -152,7 +147,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     inkColor: "#4a044e",
     url: "https://github.com/bhaavyasura7/Notes_scrapper",
     frame: "browser",
-    domain: "floatnote",
     image: { src: "/work/floatnote.webp", alt: "FloatNote dashboard listing scraped notes by category", width: 1920, height: 1200 },
   },
   {
