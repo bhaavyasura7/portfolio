@@ -1,0 +1,139 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { NoirCursorField } from "@/components/NoirCursorField";
+import { SilkAsciiBackdrop } from "@/components/SilkAsciiBackdrop";
+import { PROFILE_LINKS } from "@/data/profile";
+import { SITE } from "@/lib/site";
+import "./globals.css";
+
+/** Body and display: clean, tight neo-grotesk. */
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
+/** Small labels, numbers and code. */
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+/** Editorial italic accents. */
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  keywords: [...SITE.keywords],
+  category: "technology",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    locale: SITE.locale,
+    firstName: "Bhaavya",
+    lastName: "Sura",
+    username: "bhaavyasura7",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { email: false, address: false, telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: SITE.themeColor,
+  colorScheme: "dark",
+};
+
+/** Structured data so search engines know who the site is about. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#person`,
+      name: SITE.name,
+      url: SITE.url,
+      image: `${SITE.url}/avatar.png`,
+      jobTitle: "Full Stack Developer",
+      description: SITE.description,
+      ...(PROFILE_LINKS.email ? { email: `mailto:${PROFILE_LINKS.email}` } : {}),
+      alumniOf: { "@type": "CollegeOrUniversity", name: "SRM University-AP", address: "Amaravati, India" },
+      knowsAbout: [
+        "Distributed systems",
+        "Backend engineering",
+        "Go",
+        "Python",
+        "Recommender systems",
+        "Machine learning",
+        "Apache Kafka",
+        "End-to-end encryption",
+      ],
+      sameAs: [...SITE.sameAs],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: "en",
+      author: { "@id": `${SITE.url}/#person` },
+    },
+  ],
+};
+
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+    >
+      <body className="relative flex min-h-dvh flex-col overflow-x-clip bg-[#0a0509] font-sans text-slate-100">
+        <script
+          type="application/ld+json"
+          // Escape "<" so the JSON can never close the script tag early
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+        />
+        {/* Procedural binary ASCII silk backdrop */}
+        <SilkAsciiBackdrop />
+
+        {/* Subtle studio ambient pointer light */}
+        <NoirCursorField />
+
+        <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+      </body>
+    </html>
+  );
+}

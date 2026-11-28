@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0509;
+  --foreground: #f4f4f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Header logo/link colour transitions */
+.site-header-logo,
+.site-header nav a {
+  transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes avatar-enter {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(6deg) rotateY(-8deg) scale(0.96) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes text-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wave-hand {
+  0%,
+  44%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8% {
+    transform: rotate(16deg);
+  }
+  16% {
+    transform: rotate(-10deg);
+  }
+  24% {
+    transform: rotate(14deg);
+  }
+  32% {
+    transform: rotate(-6deg);
+  }
+}
+
+.animate-avatar-enter {
+  animation: avatar-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.noir-bevel-ring {
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.animate-text-prefix {
+  display: inline-block;
+  animation: text-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-text-name {
+  display: inline-block;
+  animation: text-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.animate-wave-pop {
+  display: inline-block;
+  animation: wave-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.animate-wave-hand {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hand 2.6s ease-in-out 0.6s infinite;
+}
+
+.animate-bio-primary {
+  animation: text-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-bio-secondary {
+  animation: text-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-avatar-enter,
+  .animate-text-prefix,
+  .animate-text-name,
+  .animate-wave-pop,
+  .animate-wave-hand,
+  .animate-bio-primary,
+  .animate-bio-secondary {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: #4a2238;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b2f52;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox (standard properties override ::-webkit-scrollbar in Chromium, so scope them) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #4a2238 transparent;
+  }
+}
+
+/* Footer wordmark: outline, pointer spotlight fill, staggered rise-in */
+/* Faint solid base (an outline would expose the font's overlapping contours) */
+.wm-outline {
+  color: rgba(251, 207, 232, 0.06);
+}
+
+.wm-fill {
+  color: #fbcfe8;
+  opacity: 0;
+  mask-image: var(--spot);
+  -webkit-mask-image: var(--spot);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: 380px 380px;
+  -webkit-mask-size: 380px 380px;
+  mask-position: calc(var(--mx, -999px) - 190px) calc(var(--my, -999px) - 190px);
+  -webkit-mask-position: calc(var(--mx, -999px) - 190px) calc(var(--my, -999px) - 190px);
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+
+.wm-wrap:hover .wm-fill {
+  opacity: 1;
+}
+
+.wm-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28%);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wm-wrap[data-in] .wm-letter {
+  opacity: 1;
+  transform: none;
+}
+
+/* No hover (touch) or reduced motion: static faint fill so it still reads */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .wm-fill {
+    opacity: 0.12;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-letter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+::selection {
+  background: rgba(244, 114, 182, 0.35);
+  color: #fff;
+}
