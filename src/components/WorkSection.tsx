@@ -69,6 +69,9 @@ const SMOOTHING = 0.08;
 const SCROLL_PER_CARD_SVH = 130;
 
 
+/** Set on <html> while the Work section is on screen; globals.css switches to the light theme. */
+const WORK_THEME_ATTR = "data-work-theme";
+
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -231,10 +234,41 @@ export function WorkSection() {
     };
   }, [count, reducedMotion]);
 
+  // Light theme while the Work section fills the screen; dark again above/below it
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const root = document.documentElement;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Light once the section fills the screen; dark again as the footer scrolls into view
+      const inside = rect.top < vh * 0.25 && rect.bottom > vh * 0.6;
+      if (inside) root.setAttribute(WORK_THEME_ATTR, "light");
+      else root.removeAttribute(WORK_THEME_ATTR);
+    };
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      root.removeAttribute(WORK_THEME_ATTR);
+    };
+  }, [reducedMotion]);
+
   const heading = (
     <h2
       id="work-section-heading"
-      className="font-display text-[56px] leading-[0.9] font-bold tracking-[-0.045em] text-zinc-50 sm:text-[76px] lg:text-[96px] xl:text-[112px]"
+      className="work-theme-ink font-display text-[56px] leading-[0.9] font-bold tracking-[-0.045em] text-zinc-50 sm:text-[76px] lg:text-[96px] xl:text-[112px]"
     >
       Work
     </h2>
@@ -246,7 +280,7 @@ export function WorkSection() {
         ref={sectionRef}
         id="work"
         aria-labelledby="work-section-heading"
-        className="w-full px-6 pt-8 pb-28 sm:px-12 sm:pt-10 md:px-20 lg:px-28 xl:px-36 2xl:px-44"
+        className="work-theme-bg w-full px-6 pt-8 pb-28 sm:px-12 sm:pt-10 md:px-20 lg:px-28 xl:px-36 2xl:px-44"
       >
         {heading}
         <ul className="mt-12 grid max-w-[600px] gap-8">
@@ -265,7 +299,7 @@ export function WorkSection() {
       ref={sectionRef}
       id="work"
       aria-labelledby="work-section-heading"
-      className="w-full overflow-x-clip"
+      className="work-theme-bg w-full overflow-x-clip"
     >
       {/* Tall track gives scroll distance; the inner stage stays pinned */}
       <div ref={trackRef} style={{ height: `${count * SCROLL_PER_CARD_SVH + 60}svh` }}>

@@ -26,10 +26,86 @@ body {
   }
 }
 
-/* Header logo/link colour transitions */
+/*
+ * Work section light theme. WorkSection sets data-work-theme="light" on <html>
+ * while the section fills the screen. Unlayered rules here override Tailwind
+ * utilities without !important.
+ */
+:root {
+  --work-bg: #0a0509;
+  --work-ink: #fafafa;
+  --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-work-theme="light"] {
+  --work-bg: #fbf1f5;
+  --work-ink: #1a0a14;
+}
+
+body,
+.work-theme-bg {
+  transition: background-color 600ms var(--theme-ease);
+}
+
+.work-theme-bg {
+  background-color: var(--work-bg);
+}
+
+.work-theme-ink {
+  color: var(--work-ink);
+  transition: color 600ms var(--theme-ease);
+}
+
+html[data-work-theme="light"],
+html[data-work-theme="light"] body {
+  background-color: #fbf1f5;
+}
+
+/* Ambient ASCII backdrop and pointer glow fade out on the light page */
+.noir-overlay {
+  transition: opacity 600ms var(--theme-ease);
+}
+
+html[data-work-theme="light"] .noir-overlay {
+  opacity: 0 !important;
+}
+
+html[data-work-theme="light"] .noir-cursor-dot {
+  background-color: rgba(131, 24, 67, 0.5);
+  box-shadow: none;
+}
+
+/* Header follows the page */
 .site-header-logo,
 .site-header nav a {
-  transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 600ms var(--theme-ease);
+}
+
+html[data-work-theme="light"] .site-header.is-scrolled {
+  background-color: rgba(251, 241, 245, 0.92);
+}
+
+html[data-work-theme="light"] .site-header-logo {
+  color: #1a0a14;
+}
+
+html[data-work-theme="light"] .site-header nav a {
+  color: #6b4a5c;
+}
+
+html[data-work-theme="light"] .site-header nav a:hover {
+  color: #1a0a14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .work-theme-bg,
+  .work-theme-ink,
+  .noir-overlay,
+  .site-header-logo,
+  .site-header nav a {
+    transition: none;
+  }
 }
 
 @keyframes avatar-enter {
