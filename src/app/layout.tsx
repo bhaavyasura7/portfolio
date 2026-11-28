@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { NoirCursorField } from "@/components/NoirCursorField";
 import { SilkAsciiBackdrop } from "@/components/SilkAsciiBackdrop";
-import { PROFILE_LINKS } from "@/data/profile";
+import { PROFILE_LINKS, WORK_PROJECTS } from "@/data/profile";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -68,6 +68,10 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { email: false, address: false, telephone: false },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to the token from Google Search Console
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -75,28 +79,58 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-/** Structured data so search engines know who the site is about. */
+/** Structured data so search engines know who the site is about and what she has built. */
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ProfilePage",
+      "@id": `${SITE.url}/#profilepage`,
+      url: SITE.url,
+      name: SITE.title,
+      description: SITE.description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE.url}/#website` },
+      mainEntity: { "@id": `${SITE.url}/#person` },
+      primaryImageOfPage: `${SITE.url}/opengraph-image`,
+      hasPart: { "@id": `${SITE.url}/#projects` },
+    },
+    {
       "@type": "Person",
       "@id": `${SITE.url}/#person`,
       name: SITE.name,
+      givenName: "Bhaavya",
+      familyName: "Sura",
+      alternateName: "bhaavyasura7",
       url: SITE.url,
       image: `${SITE.url}/avatar.png`,
       jobTitle: "Full Stack Developer",
       description: SITE.description,
       ...(PROFILE_LINKS.email ? { email: `mailto:${PROFILE_LINKS.email}` } : {}),
-      alumniOf: { "@type": "CollegeOrUniversity", name: "SRM University-AP", address: "Amaravati, India" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "SRM University-AP",
+        address: { "@type": "PostalAddress", addressLocality: "Amaravati", addressRegion: "Andhra Pradesh", addressCountry: "IN" },
+      },
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Machine Learning Intern",
+        occupationLocation: { "@type": "Country", name: "India" },
+        skills: "Machine learning, Python",
+      },
+      affiliation: { "@type": "Organization", name: "HCLTech", url: "https://www.hcltech.com" },
       knowsAbout: [
-        "Distributed systems",
-        "Backend engineering",
+        "Full stack development",
+        "Machine learning",
+        "Computer vision",
+        "WebRTC",
+        "DevOps",
+        "Docker",
+        "React",
+        "Node.js",
         "Go",
         "Python",
-        "Recommender systems",
-        "Machine learning",
-        "Apache Kafka",
+        "Distributed systems",
         "End-to-end encryption",
       ],
       sameAs: [...SITE.sameAs],
@@ -109,10 +143,29 @@ const JSON_LD = {
       description: SITE.description,
       inLanguage: "en",
       author: { "@id": `${SITE.url}/#person` },
+      publisher: { "@id": `${SITE.url}/#person` },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE.url}/#projects`,
+      name: `Projects by ${SITE.name}`,
+      itemListElement: WORK_PROJECTS.map((project, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.name,
+          description: project.blurb,
+          ...(project.url ? { codeRepository: project.url, url: project.url } : {}),
+          ...(project.image ? { image: `${SITE.url}${project.image.src}` } : {}),
+          programmingLanguage: project.stack[0],
+          keywords: project.stack.join(", "),
+          author: { "@id": `${SITE.url}/#person` },
+        },
+      })),
     },
   ],
 };
-
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

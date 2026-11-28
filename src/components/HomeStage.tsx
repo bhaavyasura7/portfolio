@@ -148,7 +148,7 @@ export function HomeStage() {
 
             {isMain ? (
               <div className="max-w-[680px] space-y-8 text-left text-[16.5px] font-medium leading-[1.95] tracking-[-0.015em] text-zinc-200 sm:text-[18px] sm:leading-[1.92] md:order-1 lg:max-w-[720px] lg:text-[19px] lg:leading-[1.92] xl:max-w-[740px] xl:text-[20.5px] xl:leading-[1.92]">
-                <h1 className="sr-only">Bhaavya Sura</h1>
+                <h1 className="sr-only">Bhaavya Sura, Full Stack Developer working on Machine Learning, WebRTC and DevOps</h1>
 
                 <p className="animate-bio-primary">
                   Hi, I&rsquo;m{" "}
