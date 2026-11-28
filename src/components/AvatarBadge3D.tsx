@@ -61,12 +61,18 @@ export function AvatarBadge3D({ children }: AvatarBadge3DProps) {
           transitionDuration: "var(--tilt-speed, 450ms)",
         }}
       >
+        {/* Pink halo that fades in around the border on hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[3px] rounded-full opacity-0 shadow-[0_0_0_2px_rgba(244,114,182,0.95),0_0_26px_6px_rgba(236,72,153,0.7),0_0_70px_14px_rgba(236,72,153,0.3)] transition-opacity duration-300 ease-out group-hover:opacity-100"
+        />
+
         {/* Clean dark anodized bezel */}
         <div className="relative h-full w-full rounded-full bg-[linear-gradient(155deg,#4a2238_0%,#22101b_48%,#0f070c_100%)] p-[2px] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85),0_6px_16px_-4px_rgba(0,0,0,0.65)]">
-          {/* Whisper-thin accent edge */}
+          {/* Whisper-thin accent edge, brightening to pink on hover */}
           <div
             aria-hidden="true"
-            className="noir-bevel-ring pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgba(249,168,212,0.3),rgba(236,72,153,0.2),rgba(192,132,252,0.14))] p-[1px] opacity-65"
+            className="noir-bevel-ring pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgba(249,168,212,0.3),rgba(236,72,153,0.2),rgba(192,132,252,0.14))] p-[1px] opacity-65 transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:brightness-[2.2]"
           />
 
           {/* Recessed dark studio interior */}
