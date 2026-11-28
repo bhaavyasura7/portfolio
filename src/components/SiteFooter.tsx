@@ -17,9 +17,7 @@ const SOCIALS: Social[] = [
     ? [{ label: "LinkedIn", href: PROFILE_LINKS.linkedinUrl, icon: <LinkedinIcon className="h-5 w-5" />, color: "#0A66C2", external: true }]
     : []),
   ...(EMAIL_HREF ? [{ label: "Email", href: EMAIL_HREF, icon: <MailIcon />, color: "#fbcfe8", external: true }] : []),
-  ...(PROFILE_LINKS.resumeUrl
-    ? [{ label: "Resume", href: PROFILE_LINKS.resumeUrl, icon: <FileIcon />, color: "#fbcfe8", external: true }]
-    : []),
+  { label: "Resume", href: "/resume", icon: <FileIcon />, color: "#fbcfe8", external: false },
 ];
 
 function MailIcon() {

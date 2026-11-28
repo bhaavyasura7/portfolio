@@ -18,5 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...WORK_PROJECTS.flatMap((p) => (p.image ? [`${SITE.url}${p.image.src}`] : [])),
       ],
     },
+    { url: `${SITE.url}/resume`, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/blog`, lastModified: LAST_UPDATED, changeFrequency: "weekly", priority: 0.6 },
   ];
 }
