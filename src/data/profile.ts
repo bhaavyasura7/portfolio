@@ -22,7 +22,7 @@ export const PROFILE_LINKS = {
   linkedinUrl: "https://www.linkedin.com/in/bhaavya-sura-39b9a2218/",
   portfolioLabel: "",
   /** Fill in to show the Resume link in the header and footer. */
-  resumeUrl: "",
+  resumeUrl: "/Bhaavya_Sura_Resume.pdf",
 } as const;
 
 export const JOURNEY_MILESTONES: readonly JourneyMilestone[] = [
@@ -41,14 +41,14 @@ export const JOURNEY_MILESTONES: readonly JourneyMilestone[] = [
   },
   {
     id: "hcltech",
-    period: "Internship",
+    period: "May \u2013 Jul 2026",
     shortLabel: "HCLTech",
     title: "HCLTech",
     role: "Machine Learning Intern",
     tone: "violet",
     summary:
-      "Worked as a Machine Learning Intern at HCLTech.",
-    tags: ["Machine Learning", "Python"],
+      "Built Urban Grid Watch, a traffic congestion predictor using dual YOLOv8 models and OpenCV with K-Means and a tuned random forest for 5-hour forecasts, served through a Flask API on a MySQL schema with a Chart.js dashboard.",
+    tags: ["Machine Learning", "YOLOv8", "Flask"],
     emblem: "hcl",
     accentColor: "#c4b5fd",
   },
@@ -131,6 +131,23 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     url: "https://github.com/bhaavyasura7/Openconnect",
     frame: "browser",
     image: { src: "/work/openconnect.webp", alt: "OpenConnect landing page: Connect freely. Chat securely.", width: 1920, height: 1147 },
+  },
+  {
+    id: "dexter",
+    eyebrow: ["AI", "Graph RAG"],
+    highlights: ["1,000+ entities and relationships per corpus", "Redis caching cuts repeat-query latency by 60%"],
+    mediaColor: "#4c1d3d",
+    name: "Dexter",
+    kind: "Graph RAG Platform",
+    blurb:
+      "Turns uploaded PDFs, slides and links into a Neo4j knowledge graph with LangChain and OpenAI, then answers multi-hop questions and generates interactive quizzes from it.",
+    stack: ["Bun", "LangChain", "Neo4j", "OpenAI", "PostgreSQL", "Redis"],
+    accentColor: "#fbcfe8",
+    cardColor: "#fce7f3",
+    inkColor: "#500724",
+    url: "https://github.com/bhaavyasura7/Dexter",
+    frame: "browser",
+    image: { src: "/work/dexter.webp", alt: "Dexter landing page: Turn content into Interactive Quizzes", width: 1280, height: 800 },
   },
   {
     id: "notes-scrapper",
