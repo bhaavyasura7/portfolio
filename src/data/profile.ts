@@ -57,7 +57,7 @@ export const JOURNEY_MILESTONES: readonly JourneyMilestone[] = [
   },
   {
     id: "hcltech",
-    period: "May \u2013 Jul 2026",
+    period: "May \u2013 Jun 2025",
     shortLabel: "HCLTech",
     title: "HCLTech",
     role: "Machine Learning Intern",
