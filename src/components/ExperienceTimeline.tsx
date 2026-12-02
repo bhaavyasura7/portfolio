@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import srmLogoImg from "../../public/srm-ap-logo.png";
+import hclLogoImg from "../../public/hcltech-logo.png";
+import societiesLogoImg from "../../public/professional-societies-logo.png";
 import {
   JOURNEY_MILESTONES,
   type JourneyMilestone,
@@ -53,15 +55,25 @@ function MilestoneEmblem({
       );
     case "hcl":
       return (
-        <svg
-          viewBox="-0.5 9.6 25 4.4"
-          fill={active ? "#ffffff" : "#e4e4e7"}
-          className="h-auto w-[72px] transition-colors duration-200"
-          role="img"
-          aria-label="HCLTech"
-        >
-          <path d="M21.3968 10.4013l-1.0971 2.4399H24l-.3435.7629H17.294l1.4331-3.2028zm-6.3985 1.0896h2.4633c-.0152-.5377-.5358-.911-1.5672-1.0592-2.0348-.2994-4.2354-.1718-5.802.6934-1.2346.6859-1.329 1.7176-.099 2.2232 1.0357.4218 3.2106.4656 4.767.201 1.0077-.1712 1.7776-.502 2.2093-.9974H14.454c-.3262.251-.7526.376-1.25.3804-1.4124.0094-1.5988-.4182-1.3525-.9106.293-.5801.9075-.8966 1.8447-.9216.7381-.0199 1.1029.1436 1.3021.3908M0 13.6067h2.604l.5578-1.2789h2.553l-.5732 1.2771h2.635l1.4457-3.2031h-2.653l-.4769 1.0807H3.5421l.4831-1.0807-2.5781-.0006Z" />
-        </svg>
+        <Image
+          src={hclLogoImg}
+          alt=""
+          aria-hidden="true"
+          sizes="48px"
+          draggable={false}
+          className="h-full w-full select-none object-cover"
+        />
+      );
+    case "society":
+      return (
+        <Image
+          src={societiesLogoImg}
+          alt=""
+          aria-hidden="true"
+          sizes="48px"
+          draggable={false}
+          className="h-full w-full select-none object-cover"
+        />
       );
     case "github":
       return (
@@ -302,11 +314,15 @@ export function ExperienceTimeline() {
                 >
                   <div
                     className={`flex items-center justify-center overflow-hidden transition-all duration-200 ${
-                      milestone.emblem === "university"
+                      milestone.emblem === "university" || milestone.emblem === "society"
                         ? isCurrent
                           ? "h-12 w-12 rounded-full ring-2 ring-pink-300/75"
                           : "h-12 w-12 rounded-full ring-1 ring-white/20"
-                        : "h-11 w-11 p-0.5"
+                        : milestone.emblem === "hcl"
+                          ? isCurrent
+                            ? "h-11 w-11 rounded-xl ring-2 ring-pink-300/75"
+                            : "h-11 w-11 rounded-xl ring-1 ring-white/20"
+                          : "h-11 w-11 p-0.5"
                     } ${pos.above ? "order-2 mt-2.5" : "order-1 mb-2.5"}`}
                   >
                     <MilestoneEmblem
@@ -401,6 +417,11 @@ export function ExperienceTimeline() {
             <span className="rounded-[5px] bg-zinc-800/90 px-2.5 py-0.5 text-[13.5px] font-medium text-zinc-200">
               {active.role}
             </span>
+            {active.cgpa ? (
+              <span className="rounded-[5px] bg-pink-300/10 px-2.5 py-0.5 text-[13.5px] font-medium tabular-nums text-pink-200 ring-1 ring-pink-300/25">
+                CGPA {active.cgpa}
+              </span>
+            ) : null}
             <span className="text-[13px] font-medium tabular-nums text-zinc-500">
               {active.period}
             </span>

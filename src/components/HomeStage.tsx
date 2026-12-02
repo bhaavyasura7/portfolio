@@ -148,28 +148,20 @@ export function HomeStage() {
 
             {isMain ? (
               <div className="max-w-[680px] space-y-8 text-left text-[16.5px] font-medium leading-[1.95] tracking-[-0.015em] text-zinc-200 sm:text-[18px] sm:leading-[1.92] md:order-1 lg:max-w-[720px] lg:text-[19px] lg:leading-[1.92] xl:max-w-[740px] xl:text-[20.5px] xl:leading-[1.92]">
-                <h1 className="sr-only">Bhaavya Sura, Full Stack Developer working on Machine Learning, WebRTC and DevOps</h1>
+                <h1 className="sr-only">Bhaavya Sura, software engineer building scalable backend and distributed systems</h1>
 
                 <p className="animate-bio-primary">
                   Hi, I&rsquo;m{" "}
                   <span className="font-semibold text-zinc-50">
                     Bhaavya Sura
                   </span>
-                  , a CS student at SRM University-AP. I spent this summer at
-                  HCLTech as a{" "}
-                  <HighlightPill tone="violet">machine learning</HighlightPill>{" "}
-                  intern, teaching a model to read CCTV footage and predict where
-                  traffic will jam next.
-                </p>
-
-                <p className="animate-bio-secondary">
-                  The rest of the time I build{" "}
-                  <HighlightPill tone="pink">full stack</HighlightPill> apps, and I
-                  like the hard parts: video calls over{" "}
-                  <HighlightPill tone="fuchsia">WebRTC</HighlightPill>, a judge that
-                  runs strangers&rsquo; code in Docker sandboxes, and the{" "}
-                  <HighlightPill tone="rose">DevOps</HighlightPill> that keeps it all
-                  running.
+                  , a software engineer and final-year Computer Science student at
+                  SRM University-AP. I design and build{" "}
+                  <HighlightPill tone="pink">scalable backend systems</HighlightPill>{" "}
+                  and{" "}
+                  <HighlightPill tone="fuchsia">distributed systems</HighlightPill>,
+                  and I enjoy taking a product from its first design to running
+                  reliably at scale.
                 </p>
               </div>
             ) : (

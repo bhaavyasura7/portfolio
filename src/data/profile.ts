@@ -9,8 +9,10 @@ export interface JourneyMilestone {
   tone: HighlightTone;
   summary: string;
   tags: readonly string[];
-  emblem: "university" | "hcl" | "github";
+  emblem: "university" | "society" | "hcl" | "github";
   accentColor: string;
+  /** Optional grade line for education entries, e.g. "9.01 / 10". */
+  cgpa?: string;
 }
 
 export const PROFILE_LINKS = {
@@ -34,10 +36,24 @@ export const JOURNEY_MILESTONES: readonly JourneyMilestone[] = [
     role: "B.Tech Computer Science & Engineering",
     tone: "teal",
     summary:
-      "Computer Science undergraduate, class of 2027, building full stack apps and machine learning projects.",
-    tags: ["CSE", "Full Stack", "ML"],
+      "Final-year Computer Science student with a strong interest in backend engineering and distributed systems.",
+    tags: ["Computer Science"],
     emblem: "university",
     accentColor: "#f9a8d4",
+    cgpa: "9.01 / 10",
+  },
+  {
+    id: "professional-society",
+    period: "Aug 2024 \u2013 Apr 2026",
+    shortLabel: "Prof. Societies",
+    title: "Professional Societies, SRM University-AP",
+    role: "Member",
+    tone: "fuchsia",
+    summary:
+      "Organised and hosted technical talks and sessions for students, from choosing topics and lining up speakers to running the events on the day.",
+    tags: ["Tech Talks", "Event Organisation", "Community"],
+    emblem: "society",
+    accentColor: "#f0abfc",
   },
   {
     id: "hcltech",
@@ -164,7 +180,7 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     inkColor: "#4a044e",
     url: "https://github.com/bhaavyasura7/Notes_scrapper",
     frame: "browser",
-    image: { src: "/work/floatnote.webp", alt: "FloatNote dashboard listing scraped notes by category", width: 1920, height: 1200 },
+    image: { src: "/work/floatnote.webp", alt: "FloatNote dashboard with note, favourite and category counts above today's scraped notes", width: 1920, height: 1200 },
   },
   {
     id: "pocketpad",

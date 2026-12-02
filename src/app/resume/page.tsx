@@ -77,7 +77,12 @@ export default function ResumePage() {
               <div key={m.id} className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <div>
                   <h3 className="text-[17px] font-bold">{m.title}</h3>
-                  <p className="text-[15px] text-[#2a0a1c]/80">{m.role}</p>
+                  <p className="text-[15px] text-[#2a0a1c]/80">
+                    {m.role}
+                    {m.cgpa ? (
+                      <span className="font-semibold text-[#2a0a1c]"> &middot; CGPA {m.cgpa}</span>
+                    ) : null}
+                  </p>
                 </div>
                 <p className="font-mono text-[13px] text-[#2a0a1c]/60">{m.period}</p>
               </div>

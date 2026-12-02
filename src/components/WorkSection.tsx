@@ -533,17 +533,30 @@ function ScreenshotPanel({ project, image }: { project: WorkProject; image: Scre
 
       {isPhone ? (
         <div className="absolute inset-0 flex items-center justify-center px-8 pt-10 lg:px-12">
-          <div className="relative w-full max-w-[640px] -rotate-[4deg] rounded-[30px] bg-[#09090b] p-[10px] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85),inset_0_0_0_1.5px_rgba(255,255,255,0.12)] lg:rounded-[38px] lg:p-[13px]">
-            {/* Front camera on the left bezel */}
-            <span aria-hidden="true" className="absolute top-1/2 left-[4px] h-2 w-2 -translate-y-1/2 rounded-full bg-zinc-800 lg:left-[5px]" />
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              sizes="(min-width: 1024px) 640px, 50vw"
-              className="block h-auto w-full rounded-[22px] lg:rounded-[27px]"
-            />
+          <div className="relative w-full max-w-[640px] -rotate-[4deg] rounded-[32px] bg-[#050506] p-[9px] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85),0_0_0_2px_#3a3a40,0_0_0_3px_#1c1c20,inset_0_0_0_1px_rgba(255,255,255,0.08)] lg:rounded-[40px] lg:p-[11px]">
+            {/* Side buttons: in landscape the power key sits on the top edge, action + volume on the bottom */}
+            <span aria-hidden="true" className="absolute -top-[4px] left-[30%] h-[3px] w-[13%] rounded-t-full bg-[#2e2e34]" />
+            <span aria-hidden="true" className="absolute -bottom-[4px] left-[13%] h-[3px] w-[4%] rounded-b-full bg-[#2e2e34]" />
+            <span aria-hidden="true" className="absolute -bottom-[4px] left-[21%] h-[3px] w-[8%] rounded-b-full bg-[#2e2e34]" />
+            <span aria-hidden="true" className="absolute -bottom-[4px] left-[31%] h-[3px] w-[8%] rounded-b-full bg-[#2e2e34]" />
+
+            <div className="relative overflow-hidden rounded-[24px] lg:rounded-[30px]">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(min-width: 1024px) 640px, 50vw"
+                className="block h-auto w-full"
+              />
+              {/* Dynamic Island, turned sideways for landscape */}
+              <span
+                aria-hidden="true"
+                className="absolute top-1/2 left-[1.4%] h-[31%] w-[4.3%] -translate-y-1/2 rounded-full bg-black shadow-[0_0_0_0.5px_rgba(255,255,255,0.04)]"
+              >
+                <span className="absolute bottom-[14%] left-1/2 aspect-square w-[42%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#2b3550_0%,#0d1018_55%,#000_100%)]" />
+              </span>
+            </div>
           </div>
         </div>
       ) : (
