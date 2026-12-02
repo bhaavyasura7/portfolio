@@ -223,12 +223,93 @@ export function WorkSection() {
       idleTimer = window.setTimeout(snapToRest, 160);
     };
 
+    // --- One card per gesture: a long flick or trackpad momentum must not skip cards ---
+    let stepLockUntil = 0; // while our own step animation runs
+    let lastWheelAt = 0;
+
+    /** Scroll offset at which card `k` rests flat. */
+    const restScrollY = (k: number) => {
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      return window.scrollY + rect.top + ((k + 0.3) / (count - 1 + 0.6)) * scrollable;
+    };
+
+    /** True while the stage is pinned and moving `dir` should change cards rather than leave. */
+    const capturesScroll = (dir: number) => {
+      const rect = track.getBoundingClientRect();
+      if (rect.top > 1 || rect.bottom < window.innerHeight - 1) return false;
+      const raw = targetFromScroll();
+      // Let the page scroll normally past the first and last card
+      if (dir > 0 && raw >= count - 1 - 0.001) return false;
+      if (dir < 0 && raw <= 0.001) return false;
+      return true;
+    };
+
+    const step = (dir: number) => {
+      const raw = targetFromScroll();
+      const next = Math.min(
+        count - 1,
+        Math.max(0, dir > 0 ? Math.floor(raw + 0.001) + 1 : Math.ceil(raw - 0.001) - 1),
+      );
+      const now = performance.now();
+      stepLockUntil = now + 750;
+      snapUntil = now + 900;
+      window.scrollTo({ top: restScrollY(next), behavior: "smooth" });
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < 1) return; // pinch-zoom / horizontal swipes
+      const dir = e.deltaY > 0 ? 1 : -1;
+      if (!capturesScroll(dir)) return;
+      e.preventDefault();
+
+      const now = performance.now();
+      const gap = now - lastWheelAt;
+      lastWheelAt = now;
+      if (now < stepLockUntil) return;
+      // Only a new gesture (a pause in wheel events) moves on. Trackpad momentum and a
+      // spinning wheel fire continuously, so one long scroll can never skip a card.
+      if (gap > 200) step(dir);
+    };
+
+    let touchStartY = 0;
+    let touchCaptured = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? 0;
+      touchCaptured = false;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const dy = touchStartY - (e.touches[0]?.clientY ?? touchStartY);
+      if (Math.abs(dy) < 4) return;
+      if (touchCaptured || capturesScroll(dy > 0 ? 1 : -1)) {
+        touchCaptured = true;
+        e.preventDefault();
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!touchCaptured) return;
+      touchCaptured = false;
+      const dy = touchStartY - (e.changedTouches[0]?.clientY ?? touchStartY);
+      if (Math.abs(dy) > 40 && performance.now() >= stepLockUntil) step(dy > 0 ? 1 : -1);
+    };
+
     schedule();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.clearTimeout(idleTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
