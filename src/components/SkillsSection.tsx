@@ -10,24 +10,20 @@ const REVERSE_WAVE_PATH =
 const TOP_ROW_SKILLS: readonly string[] = [
   "Go",
   "Apache Kafka",
-  "PyTorch",
   "React",
   "Socket.io",
   "Docker",
-  "scikit-learn",
   "TypeScript",
-  "SQLite",
   "Redis",
   "Flask",
   "OpenAI",
+  "Git",
 ];
 
 const BOTTOM_ROW_SKILLS: readonly string[] = [
   "Python",
   "PostgreSQL",
-  "Kotlin",
   "Node.js",
-  "OpenCV",
   "WebRTC",
   "MongoDB",
   "JavaScript",
@@ -35,7 +31,6 @@ const BOTTOM_ROW_SKILLS: readonly string[] = [
   "MySQL",
   "Express.js",
   "Vite",
-  "Git",
 ];
 
 function shortSkillName(name: string): string {
