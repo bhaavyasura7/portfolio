@@ -115,23 +115,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     image: { src: "/work/codewarz.webp", alt: "CodeWarz landing page: Master the Art of Algorithmic Thinking", width: 1920, height: 1200 },
   },
   {
-    id: "urban-grid-watch",
-    eyebrow: ["Machine Learning", "Computer Vision"],
-    highlights: ["Dual YOLOv8 vehicle detection", "Congestion forecast five hours ahead"],
-    mediaColor: "#4a1d5c",
-    name: "Urban Grid Watch",
-    kind: "Traffic Congestion Prediction",
-    blurb:
-      "Counts vehicles in CCTV footage with two YOLOv8 models, weights them by type, clusters congestion into five levels and forecasts the next five hours with a random forest.",
-    stack: ["Python", "YOLOv8", "OpenCV", "scikit-learn", "Flask", "MySQL"],
-    accentColor: "#f5d0fe",
-    cardColor: "#fae8ff",
-    inkColor: "#4a044e",
-    url: "https://github.com/bhaavyasura7/traffic-congestion-prediction",
-    frame: "browser",
-    image: { src: "/work/urban-grid-watch.webp", alt: "Urban Grid Watch dashboard with hourly congestion forecasts and model scores", width: 1920, height: 1200 },
-  },
-  {
     id: "openconnect",
     eyebrow: ["Real-Time", "WebRTC"],
     highlights: ["AES-GCM end-to-end encrypted chats", "Peer-to-peer WebRTC voice and video"],
@@ -198,6 +181,23 @@ export const WORK_PROJECTS: readonly WorkProject[] = [
     url: "https://github.com/bhaavyasura7/PocketPad",
     frame: "phone",
     image: { src: "/work/pocketpad.webp", alt: "PocketPad controller screen on Android, connected at 12 ms round trip", width: 1588, height: 722 },
+  },
+  {
+    id: "urban-grid-watch",
+    eyebrow: ["Machine Learning", "Computer Vision"],
+    highlights: ["Dual YOLOv8 vehicle detection", "Congestion forecast five hours ahead"],
+    mediaColor: "#4a1d5c",
+    name: "Urban Grid Watch",
+    kind: "Traffic Congestion Prediction",
+    blurb:
+      "Counts vehicles in CCTV footage with two YOLOv8 models, weights them by type, clusters congestion into five levels and forecasts the next five hours with a random forest.",
+    stack: ["Python", "YOLOv8", "OpenCV", "scikit-learn", "Flask", "MySQL"],
+    accentColor: "#f5d0fe",
+    cardColor: "#fae8ff",
+    inkColor: "#4a044e",
+    url: "https://github.com/bhaavyasura7/traffic-congestion-prediction",
+    frame: "browser",
+    image: { src: "/work/urban-grid-watch.webp", alt: "Urban Grid Watch dashboard with hourly congestion forecasts and model scores", width: 1920, height: 1200 },
   },
 ] as const;
 
