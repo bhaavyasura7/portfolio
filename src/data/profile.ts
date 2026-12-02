@@ -206,9 +206,9 @@ export const SKILL_GROUPS: readonly {
   items: readonly string[];
   tone: HighlightTone;
 }[] = [
-  { category: "Languages", items: ["Go", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL"], tone: "pink" },
+  { category: "Languages", items: ["Go", "Python", "TypeScript", "JavaScript", "SQL"], tone: "pink" },
   { category: "Backend", items: ["Node.js", "Express.js", "Flask", "Socket.io", "WebRTC", "REST APIs"], tone: "rose" },
-  { category: "AI & ML", items: ["PyTorch", "scikit-learn", "OpenCV", "OpenAI", "Ollama"], tone: "violet" },
-  { category: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Redis", "Apache Kafka"], tone: "fuchsia" },
+  { category: "AI & ML", items: ["OpenAI", "Ollama"], tone: "violet" },
+  { category: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Apache Kafka"], tone: "fuchsia" },
   { category: "Tools", items: ["Docker", "React", "Vite", "Tailwind CSS", "Git"], tone: "pink" },
 ] as const;
